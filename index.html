@@ -1000,8 +1000,8 @@ L.push('','RETOUR DU FORMATEUR','Projet final : …… / 20','Commentaire :','',
 const nomFichier=()=>'dossier-parcours-ia-'+((v('nom')||'stagiaire').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'stagiaire')+'.txt';
 $('fiche-btn').addEventListener('click',()=>{dossier();$('fiche-msg').textContent='Dossier prêt ci-dessous.'});
 $('fiche-dl').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+dossier()],{type:'text/plain;charset=utf-8'}));a.download=nomFichier();document.body.append(a);a.click();a.remove();$('fiche-msg').textContent='Fichier demandé : '+nomFichier()+'. S\'il n\'apparaît pas dans vos téléchargements, utilisez « Copier le dossier ».'});
-$('fiche-mail').addEventListener('click',()=>{location.href='mailto:'+encodeURIComponent(v('mailf')).replace('%40','@')+'?subject='+encodeURIComponent('Parcours IA - dossier de '+(v('nom')||'stagiaire'))+'&body='+encodeURIComponent('Bonjour,\n\nVous trouverez en pièce jointe mon dossier du parcours IA ('+nomFichier()+').\n\nCordialement,\n'+v('nom'))});
-{const m=new URLSearchParams(location.search).get('formateur');const c=document.querySelector('[data-k="mailf"]');if(m&&!data.mailf){data.mailf=c.value=m;save()}}
+$('fiche-mail').addEventListener('click',()=>{location.href='mailto:'+encodeURIComponent(document.querySelector('[data-k="mailf"]').value.trim()).replace('%40','@')+'?subject='+encodeURIComponent('Parcours IA - dossier de '+(v('nom')||'stagiaire'))+'&body='+encodeURIComponent('Bonjour,\n\nVous trouverez en pièce jointe mon dossier du parcours IA ('+nomFichier()+').\n\nCordialement,\n'+v('nom'))});
+{const m=new URLSearchParams(location.search).get('formateur');const c=document.querySelector('[data-k="mailf"]');if(!data.mailf)c.value=m||['yahn.leprettre.mfr','gmail.com'].join('@');if(m&&!data.mailf){data.mailf=m;save()}}
 </script>
 </body>
 </html>
